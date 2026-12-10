@@ -35,6 +35,16 @@ const ORBIT_NODES: OrbitNode[] = [
   { id: "automation", label: "AUTOMATION", icon: <LuZap size={26} />, toneClass: "tone-amber", positionClass: "orbit-pos-automation" },
 ];
 
+const MOBILE_ORBIT_ICONS: { node: OrbitNode; archClass: string }[] = [
+  { node: ORBIT_NODES[0], archClass: "mobile-arch-1" }, // EMAIL
+  { node: ORBIT_NODES[5], archClass: "mobile-arch-2" }, // MESSAGES
+  { node: ORBIT_NODES[6], archClass: "mobile-arch-3" }, // VOICE AGENTS
+  { node: ORBIT_NODES[7], archClass: "mobile-arch-4" }, // AI MODELS
+  { node: ORBIT_NODES[2], archClass: "mobile-arch-3" }, // CRM
+  { node: ORBIT_NODES[4], archClass: "mobile-arch-2" }, // DATA
+  { node: ORBIT_NODES[9], archClass: "mobile-arch-1" }, // AUTOMATION
+];
+
 interface ActivityCard {
   id: string;
   icon: ReactNode;
@@ -87,23 +97,43 @@ export default function Hero() {
         aria-hidden="true"
       >
         <svg
-          className="w-100 h-100 d-block"
+          className="w-100 h-100 d-none d-lg-block"
           viewBox="0 0 1920 875"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* 5 Concentric Orbit Rings (2nd ring touches bottom at 875 and stays below navbar top at 35) */}
-          <circle cx="960" cy="455" r="330" stroke="#EAEDF6" strokeWidth="1" />
-          <circle cx="960" cy="455" r="420" stroke="#EAEDF6" strokeWidth="1" />
-          <circle cx="960" cy="455" r="560" stroke="#EAEDF6" strokeWidth="1" />
-          <circle cx="960" cy="455" r="700" stroke="#ECEFF7" strokeWidth="1" />
-          <circle cx="960" cy="455" r="860" stroke="#EEF1F8" strokeWidth="1" />
+          {/* 5 Concentric Orbit Rings */}
+          <circle cx="960" cy="448" r="298" stroke="#EAEDF6" strokeWidth="1" />
+          <circle cx="960" cy="448" r="427" stroke="#EAEDF6" strokeWidth="1" />
+          <circle cx="960" cy="448" r="590" stroke="#EAEDF6" strokeWidth="1" />
+          <circle cx="960" cy="448" r="770" stroke="#ECEFF7" strokeWidth="1" />
+          <circle cx="960" cy="448" r="966" stroke="#EEF1F8" strokeWidth="1" />
 
-          {/* 4 Accent Navy Arcs */}
-          <path d="M 700 252 A 330 330 0 0 0 637 386" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M 1486 263 A 560 560 0 0 1 1518 406" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M 409 552 A 560 560 0 0 0 457 700" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M 1613 706 A 700 700 0 0 1 1540 846" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          {/* 4 Accent Navy Arcs: above CRM, between Messages & Voice Agents, below Lead Gen, below Calendar */}
+          <path d="M 570 274 A 427 427 0 0 0 535 403" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 1507 227 A 590 590 0 0 1 1537 325" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 377 540 A 590 590 0 0 0 425 697" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 1692 686 A 770 770 0 0 1 1620 845" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+
+        {/* Mobile / Tablet 4 Concentric Rings (3 visible at top with 2nd behind icons, 4 visible at bottom above footnote) */}
+        <svg
+          className="hero-mobile-orbit-svg w-100 h-100 d-block d-lg-none"
+          viewBox="0 0 390 872"
+          preserveAspectRatio="xMidYMin meet"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* 4 Concentric Rings: Top stays anchored (-2, 76, 132 behind icons, 177); Bottom shifts down cleanly with content */}
+          <ellipse cx="195" cy="394" rx="220" ry="217" stroke="#E8ECF5" strokeWidth="1" />
+          <ellipse cx="195" cy="394" rx="275" ry="262" stroke="#E8ECF5" strokeWidth="1" />
+          <ellipse cx="195" cy="394" rx="332" ry="318" stroke="#EAEDF6" strokeWidth="1" />
+          <ellipse cx="195" cy="394" rx="390" ry="396" stroke="#ECEFF7" strokeWidth="1" />
+
+          {/* Side Accent Navy Arcs on outer rings (clear of text) */}
+          <path d="M 8 270 A 220 217 0 0 0 -10 338" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 380 474 A 220 217 0 0 1 350 522" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 388 524 A 275 262 0 0 1 358 570" stroke="#0A12A4" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
 
         {ORBIT_NODES.map((node) => (
@@ -125,15 +155,15 @@ export default function Hero() {
 
       {/* Centered Hero Copy & Actions */}
       <div className="container-fluid position-relative z-2 d-flex flex-column align-items-center text-center hero-content-wrap">
-        {/* Mobile Compact Icon Strip */}
+        {/* Mobile Compact 7-Icon Arched Strip */}
         <div
-          className="d-flex d-lg-none align-items-center justify-content-center gap-2 mb-3"
+          className="hero-mobile-arch d-flex d-lg-none align-items-start justify-content-center gap-2 mb-3"
           aria-hidden="true"
         >
-          {ORBIT_NODES.slice(0, 6).map((node) => (
+          {MOBILE_ORBIT_ICONS.map(({ node, archClass }) => (
             <div
               key={node.id}
-              className={`hero-mobile-badge rounded-circle bg-white border d-flex align-items-center justify-content-center ${node.toneClass}`}
+              className={`hero-mobile-badge rounded-circle bg-white border d-flex align-items-center justify-content-center ${node.toneClass} ${archClass}`}
             >
               {node.icon}
             </div>
@@ -198,6 +228,11 @@ export default function Hero() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Mobile Bottom Caption */}
+        <div className="hero-mobile-footnote d-block d-lg-none font-monospace text-uppercase fw-medium mt-4 pt-2 position-relative z-2">
+          ILLUSTRATIVE · 48 HOURS · NO CARD · NO LOCK-IN
         </div>
       </div>
     </section>

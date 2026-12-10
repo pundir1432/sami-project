@@ -1,71 +1,123 @@
 /* TheGrind section minimal custom styles */
 
 .the-grind-section {
-  padding-top: 72px !important;
-  padding-bottom: 72px !important;
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
 }
 
 .the-grind-container {
-  max-width: 1120px;
+  max-width: 1400px;
 }
 
 .the-grind-eyebrow {
-  font-size: 11px;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
   letter-spacing: 0.1em;
-  color: #d61f69;
+  color: #e0105a;
 }
 
 .the-grind-title {
   color: #070b2e;
-  font-size: clamp(2rem, 3.1vw, 2.65rem);
-  line-height: 1.13;
+  font-size: 50px;
+  line-height: 1.12;
   letter-spacing: -0.025em;
-  max-width: 470px;
+  max-width: 580px;
 }
 
 .the-grind-accent {
+  font-family: var(--font-outfit), sans-serif;
   color: #0a12a4;
 }
 
 .the-grind-desc {
-  max-width: 465px;
-  color: #5b637e;
-  font-size: 15.5px;
-  line-height: 1.6;
+  max-width: 540px;
+  color: #5d6378;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
 }
 
 .the-grind-step {
   font-family: var(--font-outfit), sans-serif;
-  font-size: 19px;
+  font-size: 28px;
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
 
-.grind-step-1 { color: #070b2e; }
-.grind-step-2 { color: #363c57; }
-.grind-step-3 { color: #69708a; }
-.grind-step-4 { color: #9ea5ba; }
+.grind-step-1 {
+  color: #070b2e;
+}
+
+.grind-step-2 {
+  color: #363c57;
+}
+
+.grind-step-3 {
+  color: #69708a;
+}
+
+.grind-step-4 {
+  color: #9ea5ba;
+}
 
 .the-grind-card {
-  background-color: #f4f5fa;
+  background-color: #f5f6fa;
   border: 1px solid rgba(15, 23, 42, 0.03);
+  height: 202px !important;
 }
 
 .the-grind-stat-value {
+  font-family: var(--font-outfit), sans-serif;
   color: #0a12a4;
-  font-size: clamp(1.95rem, 2.5vw, 2.25rem);
+  font-size: 55px;
+  font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 
 .the-grind-stat-title {
-  color: #070b2e;
-  font-size: 13.5px;
+  color: #070B2E;
+  font-size: 17px;
   line-height: 1.38;
 }
 
 .the-grind-stat-source {
-  color: #848ca3;
-  font-size: 11.5px;
+  color: #5D6378;
+  font-size: 13px;
   line-height: 1.4;
+}
+
+@media (max-width: 575.98px) {
+  .the-grind-section {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .the-grind-title {
+    font-size: 34px;
+  }
+
+  .the-grind-desc {
+    font-size: 17px;
+  }
+
+  .the-grind-card {
+    padding: 0.875rem !important;
+    height: 100% !important;
+    min-height: 158px;
+  }
+
+  .the-grind-stat-value {
+    font-size: 28px;
+  }
+
+  .the-grind-stat-title {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .the-grind-stat-source {
+    font-size: 11px;
+    line-height: 1.35;
+  }
 }

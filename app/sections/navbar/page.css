@@ -6,7 +6,7 @@
 }
 
 .sami-navbar-container {
-  max-width: 1360px;
+  max-width: 1400px;
   pointer-events: auto;
 }
 
@@ -19,8 +19,9 @@
 }
 
 .sami-navbar-link {
-  color: #363c54;
-  font-size: 14px;
+  color: #3F4560;
+  font-size: 15px;
+  font-weight: 500 !important;
 }
 
 .sami-navbar-link:hover,
@@ -98,7 +99,7 @@
   font-size: 15px;
 }
 
-li:last-child > .sami-mobile-link {
+li:last-child>.sami-mobile-link {
   border-bottom: none;
 }
 

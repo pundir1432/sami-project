@@ -37,13 +37,23 @@ export default function Navbar() {
             className="d-inline-flex align-items-center flex-shrink-0 text-decoration-none"
             onClick={closeMenu}
           >
+            {/* Desktop Logo */}
             <Image
               src="/assets/samilogo.svg"
               alt="Sami"
               width={90}
               height={30}
               priority
-              className="sami-navbar-logo d-block"
+              className="sami-navbar-logo d-none d-lg-block"
+            />
+            {/* Mobile Logo (Footer lockup style with dark wordmark) */}
+            <Image
+              src="/assets/Box.svg"
+              alt="Sami"
+              width={90}
+              height={30}
+              priority
+              className="sami-navbar-logo-mobile d-block d-lg-none"
             />
           </Link>
 

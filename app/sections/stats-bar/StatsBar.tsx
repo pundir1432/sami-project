@@ -17,7 +17,7 @@ const STATS_CARDS: StatCard[] = [
   {
     id: "reach",
     label: "REACH",
-    icon: <LuSend size={14} />,
+    icon: <LuSend size={16} />,
     valueMain: "100K",
     valueAccent: "+",
     valueAccentTone: "pink",
@@ -26,7 +26,7 @@ const STATS_CARDS: StatCard[] = [
   {
     id: "automation",
     label: "AUTOMATION",
-    icon: <LuZap size={14} />,
+    icon: <LuZap size={16} />,
     valueMain: "8",
     valueAccent: " of ",
     valueAccentTone: "periwinkle",
@@ -36,7 +36,7 @@ const STATS_CARDS: StatCard[] = [
   {
     id: "free-sample",
     label: "FREE SAMPLE",
-    icon: <LuGift size={14} />,
+    icon: <LuGift size={16} />,
     valueMain: "10",
     valueAccent: " leads",
     valueAccentTone: "periwinkle",
@@ -47,10 +47,20 @@ const STATS_CARDS: StatCard[] = [
 export default function StatsBar() {
   return (
     <section
-      className="stats-bar-section position-relative overflow-hidden py-4 py-lg-5 px-2 px-md-3"
+      className="stats-bar-section position-relative overflow-hidden py-4 py-lg-5 px-3 px-lg-4"
       aria-label="Key metrics"
     >
-      <div className="container stats-bar-container position-relative z-1">
+      {/* Left-top & right-bottom ambient glows */}
+      <div
+        className="stats-glow-left position-absolute rounded-circle"
+        aria-hidden="true"
+      />
+      <div
+        className="stats-glow-right position-absolute rounded-circle"
+        aria-hidden="true"
+      />
+
+      <div className="stats-bar-container mx-auto position-relative z-1">
         <div className="row g-3 g-lg-4">
           {STATS_CARDS.map((card) => (
             <div key={card.id} className="col-12 col-lg-4">
@@ -63,12 +73,12 @@ export default function StatsBar() {
                     >
                       {card.icon}
                     </span>
-                    <span className="stats-bar-label font-monospace fw-semibold text-uppercase">
+                    <span className="stats-bar-label fw-medium text-uppercase">
                       {card.label}
                     </span>
                   </div>
 
-                  <h2 className="stats-bar-value fw-semibold text-white mb-2">
+                  <h2 className="stats-bar-value fw-medium text-white mb-2">
                     <span>{card.valueMain}</span>
                     {card.valueAccent && (
                       <span

@@ -1,1 +1,472 @@
-/* ColdEmailOutreach section styles */
+/* ColdEmailOutreach section minimal custom styles */
+
+.cold-email-outreach-section {
+  background-color: #060928;
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
+}
+
+.cold-email-container {
+  max-width: 1400px;
+}
+
+.cold-email-eyebrow {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #e0105a;
+}
+
+.cold-email-title {
+  font-size: 54px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.cold-email-accent {
+  font-family: var(--font-outfit), sans-serif;
+  color: #e0105a;
+}
+
+.cold-email-subtitle {
+  max-width: 560px;
+  color: #B4B9CC;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.cold-sub-title {
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 500 !important;
+}
+
+.cold-sub-desc {
+  max-width: 490px;
+  color: #B4B9CC;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+/* Flowchart Legend */
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+}
+
+.legend-solid {
+  border-top: 2px solid #4f6bff;
+}
+
+.legend-dashed {
+  border-top: 1.5px dashed #647096;
+}
+
+.legend-text {
+  color: #9aa2c8;
+  font-size: 12.5px;
+}
+
+/* Desktop Flowchart Stage */
+.flow-diagram-stage {
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 1160 / 360;
+}
+
+.flow-supervisor-bar {
+  top: 2.8%;
+  left: 19%;
+  right: 0;
+  min-height: 46px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid #ff5c93b2;
+}
+
+@media (min-width: 992px) {
+  .flow-diagram-stage .flow-supervisor-bar {
+    height: 46px;
+  }
+}
+
+.flow-supervisor-icon {
+  width: 30px;
+  height: 30px;
+  background-color: #FF5C93;
+  color: black;
+}
+
+.flow-supervisor-tag {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: #FF5C93;
+}
+
+.flow-supervisor-text {
+  font-size: 13px;
+}
+
+.flow-supervisor-note {
+  font-size: 12px;
+  color: #9ba3c7;
+}
+
+.flow-path-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #6b76a8;
+}
+
+.flow-path-1 {
+  top: 20.5%;
+  left: 38.5%;
+}
+
+.flow-path-2 {
+  top: 92%;
+  left: 38.5%;
+}
+
+.flow-cross-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: #6f789c;
+}
+
+.flow-cross-1 {
+  top: 53%;
+  left: 63.6%;
+}
+
+.flow-cross-2 {
+  top: 53%;
+  left: 81%;
+}
+
+/* Flow Nodes */
+.flow-node {
+  min-height: 54px;
+}
+
+.flow-diagram-stage .flow-node {
+  transform: translateY(-50%);
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+.flow-node-light {
+  border: 1px solid #e6e9f2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.flow-node-dark {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid #c5caf5bf;
+}
+
+.flow-node-pink {
+  background-color: #e0105a;
+  box-shadow: 0 10px 26px rgba(224, 16, 90, 0.36);
+}
+
+.flow-node-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.flow-icon-light {
+  background-color: #eceefd;
+  color: #0a12a4;
+}
+
+.flow-icon-dark {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #9aa3c8;
+}
+
+.flow-node-eyebrow {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.flow-eyebrow-light {
+  color: #5f6de8;
+}
+
+.flow-eyebrow-dark {
+  color: #7b84a8;
+}
+
+.flow-node-title {
+  font-family: var(--font-hanken-grotesk), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flow-node-light .flow-node-title {
+  color: #070b2e;
+}
+
+/* Desktop Flowchart Node Coordinates */
+.flow-pos-entry-1 {
+  top: 56.9%;
+  left: 0;
+  width: 14%;
+}
+
+.flow-pos-entry-2 {
+  top: 56.9%;
+  left: 16%;
+  width: 14%;
+}
+
+.flow-coach-wrap {
+  top: 56.9%;
+  left: 34.2%;
+  transform: translate(-50%, -27px);
+}
+
+.flow-coach-circle {
+  width: 54px;
+  height: 54px;
+  background-color: #1424b8;
+  border: 2px solid #4f6bff;
+  box-shadow: 0 0 28px rgba(79, 107, 255, 0.45);
+}
+
+.flow-coach-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: #8f98c4;
+}
+
+.flow-pos-p1-1 {
+  top: 33.9%;
+  left: 38.5%;
+  width: 14%;
+}
+
+.flow-pos-p1-2 {
+  top: 33.9%;
+  left: 55.8%;
+  width: 14%;
+}
+
+.flow-pos-p1-3 {
+  top: 33.9%;
+  left: 73.1%;
+  width: 14%;
+}
+
+.flow-pos-p2-1 {
+  top: 80%;
+  left: 38.5%;
+  width: 14%;
+}
+
+.flow-pos-p2-2 {
+  top: 80%;
+  left: 55.8%;
+  width: 14%;
+}
+
+.flow-pos-p2-3 {
+  top: 80%;
+  left: 73.1%;
+  width: 14%;
+}
+
+.flow-pos-meeting {
+  top: 56.9%;
+  left: 90.5%;
+  width: 9.5%;
+}
+
+.flow-footnote {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8D93C8;
+}
+
+/* Bottom Showcase Panels */
+.cold-panel {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.cold-panel-title {
+  color: #5d6378;
+  font-size: 12.5px;
+}
+
+.cold-auth-badge {
+  background-color: #ecfdf5;
+  color: #059669;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.cold-chart-axis {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #848ca3;
+}
+
+.axis-highlight {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  color: #e0105a;
+  font-weight: 600;
+}
+
+.cold-inbox-heading {
+  color: #070b2e;
+  font-size: 13.5px;
+}
+
+.cold-inbox-meta {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8c94aa;
+}
+
+.reply-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 11px;
+}
+
+.avatar-green {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.avatar-amber {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.avatar-blue {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.avatar-gray {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.reply-role {
+  color: #070b2e;
+  font-size: 13px;
+}
+
+.reply-status-badge {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
+.badge-green {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.badge-amber {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-blue {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-gray {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.reply-quote {
+  color: #5d6378;
+  font-size: 12.5px;
+}
+
+.reply-time {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  color: #8c94aa;
+  font-size: 10.5px;
+}
+
+.reply-action {
+  color: #0a12a4;
+  font-size: 12px;
+}
+
+@media (max-width: 1299.98px) {
+  .flow-diagram-stage .flow-node {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .flow-diagram-stage .flow-node-title {
+    font-size: 11.5px;
+  }
+
+  .flow-supervisor-note {
+    display: none;
+  }
+}
+
+.flow-mobile-coach-pill {
+  background-color: #1424b8;
+  border: 1.5px solid #4f6bff;
+  box-shadow: 0 0 22px rgba(79, 107, 255, 0.35);
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 575.98px) {
+  .cold-email-outreach-section {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .cold-email-title {
+    font-size: 34px;
+  }
+
+  .cold-email-subtitle {
+    font-size: 17px;
+  }
+
+  .cold-sub-title {
+    font-size: 22px;
+  }
+
+  .cold-panel {
+    padding: 18px !important;
+  }
+
+  .cold-chart-axis {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+  }
+}

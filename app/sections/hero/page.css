@@ -1,8 +1,8 @@
 /* Hero section minimal custom styles */
 
 .hero-section {
-  padding-top: 156px;
-  padding-bottom: 72px;
+  padding-top: 160px;
+  padding-bottom: 76px;
   min-height: 875px;
 }
 
@@ -33,12 +33,28 @@
   width: 38px;
   height: 38px;
   border-color: rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 4px 12px rgba(7, 11, 46, 0.05);
+  box-shadow: 0 6px 16px rgba(7, 11, 46, 0.06);
 }
 
 .hero-mobile-badge svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
+}
+
+.mobile-arch-1 {
+  margin-top: 22px;
+}
+
+.mobile-arch-2 {
+  margin-top: 10px;
+}
+
+.mobile-arch-3 {
+  margin-top: 3px;
+}
+
+.mobile-arch-4 {
+  margin-top: 0;
 }
 
 .hero-orbit-label {
@@ -90,57 +106,57 @@
 }
 
 /* Exact Node Coordinates pinned to 1920x875 5-ring SVG */
-/* 2nd Circle (r=420): CRM, DATA, AI MODELS, AUTOMATION */
+/* 2nd Circle (r=427): CRM, DATA, AI MODELS, AUTOMATION */
 .orbit-pos-crm {
-  left: 556px;
-  top: 571px;
+  left: 538px;
+  top: 515px;
 }
 
 .orbit-pos-data {
-  left: 648px;
-  top: 736px;
+  left: 615px;
+  top: 699px;
 }
 
 .orbit-pos-ai-models {
-  left: 1364px;
-  top: 571px;
+  left: 1382px;
+  top: 515px;
 }
 
 .orbit-pos-automation {
-  left: 1272px;
-  top: 736px;
+  left: 1305px;
+  top: 699px;
 }
 
-/* 3rd Circle (r=560): EMAIL, LEAD GEN, MESSAGES, VOICE AGENTS */
+/* 3rd Circle (r=590): EMAIL, LEAD GEN, MESSAGES, VOICE AGENTS */
 .orbit-pos-email {
-  left: 485px;
-  top: 158px;
+  left: 449px;
+  top: 153px;
 }
 
 .orbit-pos-lead-gen {
-  left: 400px;
-  top: 455px;
+  left: 373px;
+  top: 386px;
 }
 
 .orbit-pos-messages {
-  left: 1435px;
-  top: 158px;
+  left: 1471px;
+  top: 153px;
 }
 
 .orbit-pos-voice-agents {
-  left: 1520px;
-  top: 455px;
+  left: 1547px;
+  top: 386px;
 }
 
-/* 4th Circle (r=700): VERIFICATION, CALENDAR */
+/* 4th Circle (r=770): VERIFICATION, CALENDAR */
 .orbit-pos-verification {
-  left: 284px;
-  top: 636px;
+  left: 199px;
+  top: 568px;
 }
 
 .orbit-pos-calendar {
-  left: 1636px;
-  top: 636px;
+  left: 1721px;
+  top: 568px;
 }
 
 .hero-content-wrap {
@@ -161,7 +177,7 @@
 }
 
 .hero-title {
-  font-size: 60px;
+  font-size: 78px;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
@@ -299,24 +315,58 @@
 
 @media (max-width: 991.98px) {
   .hero-section {
-    padding-top: 108px;
-    padding-bottom: 48px;
+    padding-top: 120px;
+    padding-bottom: 58px;
     min-height: auto;
   }
 
   .hero-orbit-stage {
-    transform: translateX(-50%) scale(0.55);
-    opacity: 0.7;
+    width: 100%;
+    max-width: 430px;
+    height: 100%;
+    top: 0 !important;
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+
+  .hero-cards-glow {
+    width: 380px;
+    height: 140px;
+    bottom: -24px;
+    background: radial-gradient(ellipse at center, rgba(10, 18, 164, 0.34) 0%, rgba(10, 18, 164, 0.18) 50%, rgba(10, 18, 164, 0) 76%);
+    filter: blur(24px);
+    backdrop-filter: blur(90px);
+    -webkit-backdrop-filter: blur(90px);
+  }
+
+  .hero-mobile-footnote {
+    font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #8c94aa;
+  }
+
+  .hero-eyebrow {
+    margin-top: 24px;
   }
 }
 
 @media (max-width: 575.98px) {
+  .hero-section {
+    padding-top: 114px;
+    padding-bottom: 52px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+  }
+
   .hero-title {
     font-size: 34px;
   }
 
   .hero-subtitle {
-    font-size: 17px;
+    font-size: 16.5px;
   }
 
   .hero-cta-group {
@@ -327,6 +377,20 @@
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
+  }
+
+  .hero-cards-glow {
+    width: 340px;
+    height: 130px;
+    bottom: -26px;
+  }
+
+  .hero-activity-title {
+    font-size: 12.5px;
+  }
+
+  .hero-activity-subtitle {
+    font-size: 11px;
   }
 
   .activity-card-mid {
