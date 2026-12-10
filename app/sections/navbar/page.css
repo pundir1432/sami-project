@@ -1,1 +1,110 @@
-/* Navbar section styles */
+/* Navbar section minimal custom styles */
+
+.navbar-section {
+  z-index: 1030;
+  pointer-events: none;
+}
+
+.sami-navbar-container {
+  max-width: 1360px;
+  pointer-events: auto;
+}
+
+.sami-navbar-pill {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 28px rgba(7, 11, 46, 0.06);
+}
+
+.sami-navbar-link {
+  color: #363c54;
+  font-size: 14px;
+}
+
+.sami-navbar-link:hover,
+.sami-navbar-link:focus-visible {
+  color: #070b2e;
+}
+
+.sami-navbar-badge {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background-color: #f1f4ff;
+  border: 1px solid #c7d2fe;
+  color: #2948d8;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.sami-btn-signin {
+  background-color: #f4f6fb;
+  border-color: #e3e7f3;
+  color: #070b2e;
+  font-size: 14px;
+}
+
+.sami-btn-signin:hover,
+.sami-btn-signin:focus-visible {
+  background-color: #ebeff8;
+  border-color: #d2d9ec;
+  color: #070b2e;
+}
+
+.sami-btn-sample,
+.sami-btn-sample-mobile {
+  background-color: #070b2e;
+  border-color: #070b2e;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.sami-btn-sample:hover,
+.sami-btn-sample:focus-visible,
+.sami-btn-sample-mobile:hover,
+.sami-btn-sample-mobile:focus-visible {
+  background-color: #141a4f;
+  border-color: #141a4f;
+  color: #ffffff;
+}
+
+.sami-menu-toggle {
+  width: 40px;
+  height: 40px;
+  background-color: #f4f6fb;
+  border-color: #e6eaf4;
+  color: #070b2e;
+}
+
+.sami-menu-toggle:hover,
+.sami-menu-toggle:focus-visible {
+  background-color: #ebeff8;
+  border-color: #d2d9ec;
+}
+
+.sami-mobile-drawer {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 14px 32px rgba(7, 11, 46, 0.1);
+}
+
+.sami-mobile-link {
+  border-bottom: 1px solid #f1f3f9;
+  color: #252b44;
+  font-size: 15px;
+}
+
+li:last-child > .sami-mobile-link {
+  border-bottom: none;
+}
+
+@media (max-width: 991.98px) {
+  .sami-navbar-logo {
+    width: 84px;
+    height: 28px;
+  }
+}

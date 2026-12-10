@@ -1,1 +1,107 @@
-/* ControlBusywork section styles */
+.control-busywork-section {
+  background-color: #f5f6fa;
+  padding: 40px 24px 40px;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0b0f3f;
+}
+
+.control-busywork-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.control-busywork-header {
+  display: grid;
+  grid-template-columns: 0.68fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.control-busywork-eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #df135b;
+}
+
+.control-busywork-title {
+  margin: 0;
+  font-size: clamp(30px, 3.8vw, 42px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #0b0f3f;
+}
+
+.control-busywork-title-accent {
+  color: #0a12a4;
+}
+
+.control-busywork-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.control-busywork-card {
+  background-color: #ffffff;
+  border: 1px solid #eceef6;
+  border-radius: 18px;
+  padding: 26px 24px 28px;
+  box-shadow: 0 12px 32px rgba(13, 18, 66, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.control-busywork-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #eef1ff;
+  color: #0a12a4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.control-busywork-card-title {
+  margin: 22px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #0b0f3f;
+}
+
+.control-busywork-card-desc {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #535975;
+}
+
+@media (max-width: 1024px) {
+  .control-busywork-header {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .control-busywork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .control-busywork-section {
+    padding: 52px 16px 64px;
+  }
+
+  .control-busywork-grid {
+    grid-template-columns: 1fr;
+  }
+}

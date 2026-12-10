@@ -1,1 +1,71 @@
-/* TheGrind section styles */
+/* TheGrind section minimal custom styles */
+
+.the-grind-section {
+  padding-top: 72px !important;
+  padding-bottom: 72px !important;
+}
+
+.the-grind-container {
+  max-width: 1120px;
+}
+
+.the-grind-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #d61f69;
+}
+
+.the-grind-title {
+  color: #070b2e;
+  font-size: clamp(2rem, 3.1vw, 2.65rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  max-width: 470px;
+}
+
+.the-grind-accent {
+  color: #0a12a4;
+}
+
+.the-grind-desc {
+  max-width: 465px;
+  color: #5b637e;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.the-grind-step {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.grind-step-1 { color: #070b2e; }
+.grind-step-2 { color: #363c57; }
+.grind-step-3 { color: #69708a; }
+.grind-step-4 { color: #9ea5ba; }
+
+.the-grind-card {
+  background-color: #f4f5fa;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+}
+
+.the-grind-stat-value {
+  color: #0a12a4;
+  font-size: clamp(1.95rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.the-grind-stat-title {
+  color: #070b2e;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+.the-grind-stat-source {
+  color: #848ca3;
+  font-size: 11.5px;
+  line-height: 1.4;
+}

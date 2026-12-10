@@ -1,1 +1,40 @@
-/* OutboundPipeline section styles */
+/* OutboundPipeline section minimal custom styles */
+
+.outbound-pipeline-section {
+  background-color: #f5f6fa;
+  padding-top: 72px !important;
+  padding-bottom: 72px !important;
+}
+
+.outbound-pipeline-container {
+  max-width: 1180px;
+}
+
+.outbound-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #d61f69;
+}
+
+.outbound-title {
+  color: #070b2e;
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 560px;
+}
+
+.outbound-title-accent {
+  color: #0a12a4;
+}
+
+.outbound-subtitle {
+  max-width: 520px;
+  color: #5b637e;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.outbound-artwork-wrap {
+  background-color: #f3f4f9;
+}
