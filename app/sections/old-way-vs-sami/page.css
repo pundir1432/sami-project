@@ -237,6 +237,10 @@
   color: #334155;
 }
 
+.vs-mobile-view {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .vs-header {
     grid-template-columns: 1fr;
@@ -276,15 +280,134 @@
 
 @media (max-width: 640px) {
   .old-way-vs-sami-section {
-    padding: 56px 16px 64px;
+    padding: 52px 16px 60px;
+  }
+
+  .vs-header {
+    margin-bottom: 24px;
+  }
+
+  .vs-title {
+    font-size: 30px;
+    line-height: 1.18;
+    font-weight: 500;
+  }
+
+  .vs-desktop-br {
+    display: none;
   }
 
   .vs-stage {
-    padding: 22px 14px;
+    padding: 18px 12px 22px;
     border-radius: 20px;
   }
 
-  .vs-card {
-    padding: 6px 18px;
+  .vs-grid {
+    display: none;
+  }
+
+  .vs-mobile-view {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vs-mobile-headers {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    padding: 4px 4px 6px;
+  }
+
+  .vs-mobile-col-head {
+    text-align: center;
+  }
+
+  .vs-mobile-col-divider {
+    width: 1px;
+    height: 26px;
+    background-color: rgba(15, 23, 42, 0.1);
+  }
+
+  .vs-mobile-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0b0f3f;
+  }
+
+  .vs-mobile-col-title.is-sami {
+    color: #0a12a4;
+  }
+
+  .vs-mobile-col-sub {
+    margin-top: 2px;
+    font-size: 9.5px;
+    color: #64748b;
+  }
+
+  .vs-mobile-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    padding: 12px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  }
+
+  .vs-mobile-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #070B2E;
+    margin-bottom: 10px;
+  }
+
+  .vs-mobile-card-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .vs-mobile-cell {
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .vs-mobile-cell.is-sami {
+    border-left: 1px solid rgba(15, 23, 42, 0.08);
+    padding-left: 8px;
+  }
+
+  .vs-mobile-val {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b0f3f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .vs-mobile-val.is-sami {
+    color: #0a12a4;
+  }
+
+  .vs-mobile-sub {
+    margin-top: 3px;
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: #64748b;
   }
 }

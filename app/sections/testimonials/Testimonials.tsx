@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./page.css";
 
 interface ClientTestimonial {
@@ -56,10 +56,27 @@ const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(1);
+  const [slideDir, setSlideDir] = useState<"next" | "prev">("next");
+  const touchStartX = useRef<number | null>(null);
+
+  const handleSelect = (nextIdx: number, explicitDir?: "next" | "prev") => {
+    if (nextIdx === activeIndex) return;
+    setSlideDir(explicitDir ?? (nextIdx > activeIndex ? "next" : "prev"));
+    setActiveIndex(nextIdx);
+  };
 
   const leftItems = CLIENT_TESTIMONIALS.slice(0, activeIndex);
   const activeItem = CLIENT_TESTIMONIALS[activeIndex];
   const rightItems = CLIENT_TESTIMONIALS.slice(activeIndex + 1);
+  const total = CLIENT_TESTIMONIALS.length;
+
+  const getCircularDiff = (idx: number) => {
+    let diff = idx - activeIndex;
+    const half = Math.floor(total / 2);
+    if (diff > half) diff -= total;
+    if (diff < -half) diff += total;
+    return diff;
+  };
 
   return (
     <section className="testimonials-section" id="client-results">
@@ -69,13 +86,14 @@ export default function Testimonials() {
           <h2 className="testimonials-title">
             What clients say.{" "}
             <span className="testimonials-title-accent">
-              Coming with
+              Coming
               <br />
-              our first pilots.
+              with our first pilots.
             </span>
           </h2>
         </div>
 
+        {/* Desktop Stage */}
         <div className="testimonials-stage">
           {leftItems.length > 0 ? (
             <div className="testimonials-side-group">
@@ -84,7 +102,7 @@ export default function Testimonials() {
                   key={item.id}
                   type="button"
                   className={`testimonial-photo-btn is-thumb ${item.tone}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => handleSelect(idx)}
                   aria-label={`Show quote from client ${item.id}`}
                 >
                   <span className="testimonial-silhouette" aria-hidden="true">
@@ -108,7 +126,10 @@ export default function Testimonials() {
           </div>
 
           <div className="testimonials-right-col">
-            <div className="testimonials-quote-block">
+            <div
+              key={`desktop-quote-${activeItem.id}`}
+              className={`testimonials-quote-block is-slide-${slideDir}`}
+            >
               <div className="testimonials-quote-eyebrow">CLIENT RESULT</div>
               <p className="testimonials-quote-text">{activeItem.quote}</p>
               <div className="testimonials-quote-divider" aria-hidden="true" />
@@ -125,7 +146,7 @@ export default function Testimonials() {
                       key={item.id}
                       type="button"
                       className={`testimonial-photo-btn is-thumb ${item.tone}`}
-                      onClick={() => setActiveIndex(targetIndex)}
+                      onClick={() => handleSelect(targetIndex)}
                       aria-label={`Show quote from client ${item.id}`}
                     >
                       <span className="testimonial-silhouette" aria-hidden="true">
@@ -137,6 +158,84 @@ export default function Testimonials() {
                 })}
               </div>
             ) : null}
+          </div>
+        </div>
+
+        {/* Mobile Carousel Stage */}
+        <div className="testimonials-mobile-stage">
+          <div
+            className="testimonials-mobile-viewport"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const delta = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(delta) < 35) return;
+              if (delta < 0) {
+                handleSelect((activeIndex + 1) % total, "next");
+              } else {
+                handleSelect((activeIndex - 1 + total) % total, "prev");
+              }
+            }}
+          >
+            {CLIENT_TESTIMONIALS.map((item, idx) => {
+              const diff = getCircularDiff(idx);
+              const isActive = diff === 0;
+              const slotClass =
+                diff === 0
+                  ? "is-active slot-center"
+                  : diff === -1
+                    ? "is-thumb slot-left"
+                    : diff === 1
+                      ? "is-thumb slot-right"
+                      : diff < -1
+                        ? "is-thumb slot-far-left"
+                        : "is-thumb slot-far-right";
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`testimonial-photo-btn is-mobile-card ${slotClass} ${item.tone}`}
+                  onClick={() => handleSelect(idx, diff < 0 ? "prev" : "next")}
+                  aria-label={`Show quote from client ${item.id}`}
+                  aria-pressed={isActive}
+                  tabIndex={Math.abs(diff) <= 1 ? 0 : -1}
+                >
+                  <span className="testimonial-silhouette" aria-hidden="true">
+                    <span className="testimonial-head" />
+                    <span className="testimonial-shoulders" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            key={`mobile-quote-${activeItem.id}`}
+            className={`testimonials-quote-block is-mobile is-slide-${slideDir}`}
+          >
+            <div className="testimonials-quote-eyebrow">CLIENT RESULT</div>
+            <p className="testimonials-quote-text">{activeItem.quote}</p>
+            <div className="testimonials-quote-divider" aria-hidden="true" />
+            <div className="testimonials-client-name">{activeItem.name}</div>
+            <div className="testimonials-client-role">{activeItem.role}</div>
+          </div>
+
+          <div className="testimonials-dots" role="tablist" aria-label="Client slides">
+            {CLIENT_TESTIMONIALS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
+                aria-label={`Client ${item.id}`}
+                className={`testimonials-dot${idx === activeIndex ? " is-active" : ""}`}
+                onClick={() => handleSelect(idx)}
+              />
+            ))}
           </div>
         </div>
 

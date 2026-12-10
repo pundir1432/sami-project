@@ -38,7 +38,9 @@ export default function ControlBusywork() {
           <h2 className="control-busywork-title">
             Control{" "}
             <span className="control-busywork-title-accent">
-              without the busywork.
+              without the
+              <br className="control-busywork-mobile-br" />{" "}
+              busywork.
             </span>
           </h2>
         </div>
@@ -51,8 +53,10 @@ export default function ControlBusywork() {
                 <div className="control-busywork-icon" aria-hidden="true">
                   <Icon size={18} />
                 </div>
-                <h3 className="control-busywork-card-title">{card.title}</h3>
-                <p className="control-busywork-card-desc">{card.description}</p>
+                <div className="control-busywork-card-body">
+                  <h3 className="control-busywork-card-title">{card.title}</h3>
+                  <p className="control-busywork-card-desc">{card.description}</p>
+                </div>
               </article>
             );
           })}

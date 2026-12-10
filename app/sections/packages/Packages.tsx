@@ -1,7 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { useRef, useState } from "react";
+import {
+  FiArrowRight,
+  FiBarChart2,
+  FiCheck,
+  FiMessageSquare,
+  FiMinus,
+  FiPlus,
+  FiSearch,
+  FiSend,
+} from "react-icons/fi";
 import "./page.css";
 
 interface PackagePlan {
@@ -86,6 +95,9 @@ const PLANS: PackagePlan[] = [
 const EVERY_PACKAGE = [
   {
     label: "FIND",
+    mobileTitle: "Find",
+    tone: "is-blue",
+    icon: FiSearch,
     items: [
       "Your ideal customer and market size",
       "Companies and decision-makers",
@@ -94,6 +106,9 @@ const EVERY_PACKAGE = [
   },
   {
     label: "REACH",
+    mobileTitle: "Reach",
+    tone: "is-pink",
+    icon: FiSend,
     items: [
       "Cold email sequences",
       "LinkedIn requests, notes and messages",
@@ -102,6 +117,9 @@ const EVERY_PACKAGE = [
   },
   {
     label: "REPLY",
+    mobileTitle: "Reply",
+    tone: "is-green",
+    icon: FiMessageSquare,
     items: [
       "Every reply read and sorted",
       "Replies drafted for your approval",
@@ -110,6 +128,9 @@ const EVERY_PACKAGE = [
   },
   {
     label: "REPORT",
+    mobileTitle: "Report",
+    tone: "is-amber",
+    icon: FiBarChart2,
     items: ["Sami Desk", "Day plan every morning", "Weekly report"],
   },
 ];
@@ -117,6 +138,36 @@ const EVERY_PACKAGE = [
 export default function Packages() {
   const [mode, setMode] = useState<"engine" | "managed">("engine");
   const [selectedPlan, setSelectedPlan] = useState<string>("Growth");
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({
+    Growth: true,
+  });
+  const [mobileSlide, setMobileSlide] = useState(0);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  const toggleCardFeatures = (planName: string) => {
+    setExpandedCards((prev) => ({ ...prev, [planName]: !prev[planName] }));
+  };
+
+  const handleGridScroll = () => {
+    const el = gridRef.current;
+    if (!el || el.children.length === 0) return;
+    const firstCard = el.children[0] as HTMLElement;
+    const step = firstCard.offsetWidth + 14;
+    if (step > 0) {
+      const idx = Math.round(el.scrollLeft / step);
+      setMobileSlide(Math.max(0, Math.min(PLANS.length - 1, idx)));
+    }
+  };
+
+  const scrollToSlide = (idx: number) => {
+    const el = gridRef.current;
+    if (!el || el.children.length === 0) return;
+    const target = el.children[idx] as HTMLElement | undefined;
+    if (target) {
+      el.scrollTo({ left: target.offsetLeft - 16, behavior: "smooth" });
+      setMobileSlide(idx);
+    }
+  };
 
   return (
     <section className="packages-section" id="packages">
@@ -146,7 +197,8 @@ export default function Packages() {
               className={`packages-toggle-btn${mode === "engine" ? " is-active" : ""}`}
               onClick={() => setMode("engine")}
             >
-              Engine: your rep replies
+              <span className="packages-toggle-desktop">Engine: your rep replies</span>
+              <span className="packages-toggle-mobile">Engine</span>
             </button>
             <button
               type="button"
@@ -155,19 +207,30 @@ export default function Packages() {
               className={`packages-toggle-btn${mode === "managed" ? " is-active" : ""}`}
               onClick={() => setMode("managed")}
             >
-              Managed: we reply and book
+              <span className="packages-toggle-desktop">Managed: we reply and book</span>
+              <span className="packages-toggle-mobile">Managed</span>
             </button>
           </div>
           <span className="packages-region-note">One price in every region.</span>
+          <p className="packages-mobile-mode-note">
+            Engine: your rep replies. Managed: we reply and book.
+            <br />
+            One price in every region.
+          </p>
         </div>
 
         <div className="packages-grid-stage">
           <div className="packages-glow-left" aria-hidden="true" />
           <div className="packages-glow-right" aria-hidden="true" />
 
-          <div className="packages-grid">
+          <div
+            ref={gridRef}
+            className="packages-grid"
+            onScroll={handleGridScroll}
+          >
             {PLANS.map((plan) => {
               const isSelected = selectedPlan === plan.name;
+              const isExpanded = Boolean(expandedCards[plan.name]);
               const activePrice =
                 mode === "engine" ? plan.enginePrice : plan.managedPrice;
               const altPriceLabel =
@@ -205,7 +268,26 @@ export default function Packages() {
                     {plan.unitRate} · {altPriceLabel}
                   </div>
 
-                  <ul className="package-features">
+                  <button
+                    type="button"
+                    className="package-included-toggle"
+                    aria-expanded={isExpanded}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleCardFeatures(plan.name);
+                    }}
+                  >
+                    <span>What&apos;s included</span>
+                    <span className="package-included-icon" aria-hidden="true">
+                      {isExpanded ? <FiMinus size={13} /> : <FiPlus size={13} />}
+                    </span>
+                  </button>
+
+                  <ul
+                    className={`package-features${
+                      isExpanded ? " is-mobile-open" : ""
+                    }`}
+                  >
                     {plan.features.map((feat) => (
                       <li key={feat}>
                         <FiCheck className="package-check" size={13} aria-hidden="true" />
@@ -262,21 +344,49 @@ export default function Packages() {
               );
             })}
           </div>
+
+          <div className="packages-mobile-swipe-bar">
+            <div className="packages-mobile-dots" role="tablist" aria-label="Package slides">
+              {PLANS.map((plan, idx) => (
+                <button
+                  key={plan.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileSlide === idx}
+                  aria-label={plan.name}
+                  className={`packages-mobile-dot${
+                    mobileSlide === idx ? " is-active" : ""
+                  }`}
+                  onClick={() => scrollToSlide(idx)}
+                />
+              ))}
+            </div>
+            <span className="packages-mobile-swipe-text">SWIPE LEFT OR RIGHT</span>
+          </div>
         </div>
 
         <div className="every-package-box">
           <h3 className="every-package-title">In every package</h3>
           <div className="every-package-grid">
-            {EVERY_PACKAGE.map((col) => (
-              <div key={col.label}>
-                <div className="every-package-col-label">{col.label}</div>
-                <ul className="every-package-list">
-                  {col.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {EVERY_PACKAGE.map((col) => {
+              const Icon = col.icon;
+              return (
+                <div key={col.label} className="every-package-col-card">
+                  <div className="every-package-col-label">{col.label}</div>
+                  <div className="every-package-mobile-head">
+                    <span className={`every-package-icon ${col.tone}`} aria-hidden="true">
+                      <Icon size={14} />
+                    </span>
+                    <span className="every-package-mobile-title">{col.mobileTitle}</span>
+                  </div>
+                  <ul className="every-package-list">
+                    {col.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -290,8 +400,10 @@ export default function Packages() {
             </p>
           </div>
           <div className="pilot-right">
-            <div className="pilot-price">$1,300</div>
-            <div className="pilot-price-sub">one time</div>
+            <div className="pilot-price-group">
+              <div className="pilot-price">$1,300</div>
+              <div className="pilot-price-sub">one time</div>
+            </div>
             <button type="button" className="pilot-cta">
               <span>Get 10 sample leads</span>
               <span className="pilot-cta-arrow" aria-hidden="true">

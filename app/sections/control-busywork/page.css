@@ -40,6 +40,10 @@
   color: #0a12a4;
 }
 
+.control-busywork-mobile-br {
+  display: none;
+}
+
 .control-busywork-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -101,7 +105,52 @@
     padding: 52px 16px 64px;
   }
 
+  .control-busywork-header {
+    text-align: left;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .control-busywork-eyebrow {
+    font-size: 10.5px;
+  }
+
+  .control-busywork-title {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 500;
+  }
+
+  .control-busywork-mobile-br {
+    display: inline;
+  }
+
   .control-busywork-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .control-busywork-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .control-busywork-card-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .control-busywork-card-title {
+    margin-top: 0;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .control-busywork-card-desc {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 400;
   }
 }

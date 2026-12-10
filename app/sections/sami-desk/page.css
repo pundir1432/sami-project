@@ -1497,23 +1497,215 @@
 
 @media (max-width: 640px) {
   .sami-desk-section {
-    padding: 48px 16px 64px;
+    padding: 44px 16px 56px;
+  }
+
+  .sami-desk-header {
+    margin-bottom: 24px;
   }
 
   .sami-desk-tabs {
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sami-desk-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sami-desk-tab {
+    flex: 0 0 auto;
+    padding: 7px 14px 7px 8px;
   }
 
   .sami-desk-card {
-    padding: 20px;
-    gap: 24px;
+    padding: 20px 18px;
+    gap: 20px;
+    border-radius: 20px;
+  }
+
+  .sami-desk-card-heading {
+    font-size: 20px;
+  }
+
+  .sami-desk-card-desc {
+    font-size: 13.5px;
+    margin-top: 14px;
+  }
+
+  .sami-desk-features {
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  .sami-desk-stat-block {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .sami-desk-stat-value {
+    font-size: 36px;
+  }
+
+  .sami-desk-stat-pill {
+    margin-top: 0;
+  }
+
+  .sami-desk-mockup-frame {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .mockup-brand-title {
+    font-size: 11px;
+  }
+
+  .mockup-brand-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+
+  .mockup-subtitle {
+    font-size: 6.5px;
+  }
+
+  .mockup-bell-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mockup-actions {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .mockup-action-btn {
+    font-size: 6.5px;
+    padding: 3px 6px;
   }
 
   .mockup-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .mockup-kpi-card {
+    padding: 5px 5px;
+    border-radius: 6px;
+  }
+
+  .mockup-kpi-num {
+    font-size: 11px;
+  }
+
+  .mockup-kpi-label {
+    font-size: 5px;
+  }
+
+  .mockup-kpi-sub {
+    font-size: 5.5px;
+  }
+
+  .mockup-workspace {
+    padding: 8px;
+    border-radius: 9px;
+  }
+
+  .mockup-subtabs {
+    gap: 6px;
+    padding-bottom: 5px;
+  }
+
+  .mockup-subtab {
+    font-size: 6.5px;
+  }
+
+  .mockup-banner {
+    margin-top: 6px;
+    padding: 4px 6px;
+  }
+
+  .mockup-banner-text {
+    font-size: 6.5px;
+  }
+
+  .mockup-banner-btn {
+    font-size: 6.5px;
+    padding: 2px 6px;
   }
 
   .mockup-filters {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.4fr repeat(3, 0.7fr);
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .mockup-filter-box {
+    font-size: 6px;
+    padding: 3px 4px;
+  }
+
+  .mockup-list-header {
+    margin-top: 7px;
+    margin-bottom: 4px;
+    font-size: 6px;
+  }
+
+  .mockup-row {
+    padding: 6px 7px;
+  }
+
+  .mockup-row-top {
+    font-size: 7.5px;
+  }
+
+  .mockup-row-company {
+    font-size: 6.5px;
+  }
+
+  .mockup-row-subject {
+    font-size: 7px;
+  }
+
+  .mockup-row-preview {
+    font-size: 6.5px;
+  }
+
+  .mockup-row-meta {
+    font-size: 6px;
+  }
+
+  .mockup-pill {
+    font-size: 6px;
+    padding: 1px 4px;
+  }
+
+  .mockup-review-btn {
+    font-size: 6.5px;
+    padding: 2px 6px;
+  }
+
+  .coach-card.is-queue,
+  .pipeline-card {
+    margin: 0;
+  }
+
+  .pipeline-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-col {
+    min-height: 0;
   }
 }

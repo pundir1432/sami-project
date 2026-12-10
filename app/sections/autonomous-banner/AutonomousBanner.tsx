@@ -5,7 +5,8 @@ export default function AutonomousBanner() {
     <section className="autonomous-banner-section" id="autonomous-banner">
       <div className="autonomous-banner-container">
         <h2 className="autonomous-banner-title">
-          Not fully autonomous,{" "}
+          Not fully autonomous,
+          <br className="autonomous-banner-mobile-br" />{" "}
           <span className="autonomous-banner-accent">by design.</span>
         </h2>
         <p className="autonomous-banner-subtitle">

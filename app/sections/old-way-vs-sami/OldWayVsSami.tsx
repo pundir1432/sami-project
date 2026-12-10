@@ -96,7 +96,7 @@ export default function OldWayVsSami() {
             The outreach of a sales team{" "}
             <span className="vs-title-accent">
               for
-              <br />
+              <br className="vs-desktop-br" />{" "}
               less than one hire.
             </span>
           </h2>
@@ -165,6 +165,50 @@ export default function OldWayVsSami() {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Mobile Side-by-Side Comparison View */}
+          <div className="vs-mobile-view">
+            <div className="vs-mobile-headers">
+              <div className="vs-mobile-col-head">
+                <div className="vs-mobile-col-title">IN-HOUSE SDR</div>
+                <div className="vs-mobile-col-sub">US benchmark</div>
+              </div>
+              <div className="vs-mobile-col-divider" aria-hidden="true" />
+              <div className="vs-mobile-col-head">
+                <div className="vs-mobile-col-title is-sami">SAMI</div>
+                <div className="vs-mobile-col-sub">Scale plan, 2,000 leads</div>
+              </div>
+            </div>
+
+            {COMPARISON_ROWS.map((row) => {
+              const Icon = row.icon;
+              return (
+                <div key={row.label} className="vs-mobile-card">
+                  <div className="vs-mobile-card-label">
+                    <Icon size={12} aria-hidden="true" />
+                    <span>{row.label}</span>
+                  </div>
+                  <div className="vs-mobile-card-cols">
+                    <div className="vs-mobile-cell">
+                      <div className="vs-mobile-val">{row.sdrValue}</div>
+                      <div className="vs-mobile-sub">{row.sdrSub}</div>
+                    </div>
+                    <div className="vs-mobile-cell is-sami">
+                      <div className="vs-mobile-val is-sami">
+                        <span>{row.samiValue}</span>
+                        {row.samiChecked ? (
+                          <span className="vs-check-badge" aria-hidden="true">
+                            <FiCheck size={8} strokeWidth={3} />
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="vs-mobile-sub">{row.samiSub}</div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
