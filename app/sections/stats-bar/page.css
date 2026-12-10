@@ -1,1 +1,48 @@
-/* StatsBar section styles */
+/* StatsBar section minimal custom styles */
+
+.stats-bar-section {
+  background:
+    radial-gradient(circle at 12% 25%, rgba(28, 52, 184, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 90% 95%, rgba(224, 16, 90, 0.34) 0%, transparent 46%),
+    linear-gradient(110deg, #0b1670 0%, #070b34 55%, #160931 100%);
+}
+
+.stats-bar-container {
+  max-width: 1120px;
+}
+
+.stats-bar-card {
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stats-bar-icon {
+  width: 28px;
+  height: 28px;
+  background-color: rgba(224, 16, 90, 0.16);
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  color: #f472b6;
+}
+
+.stats-bar-label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: #a4add1;
+}
+
+.stats-bar-value {
+  font-size: clamp(1.9rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stats-accent-pink { color: #e0105a; }
+.stats-accent-periwinkle { color: #8c99e6; }
+
+.stats-bar-desc {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #b7bfdb;
+}

@@ -1,1 +1,339 @@
-/* Hero section styles */
+/* Hero section minimal custom styles */
+
+.hero-section {
+  padding-top: 156px;
+  padding-bottom: 72px;
+  min-height: 875px;
+}
+
+.hero-orbit-stage {
+  width: 1920px;
+  height: 875px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-orbit-badge {
+  width: 58px;
+  height: 58px;
+  opacity: 1;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 8px 24px rgba(7, 11, 46, 0.06);
+}
+
+.hero-orbit-badge svg {
+  width: 26px;
+  height: 26px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.hero-mobile-badge {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(7, 11, 46, 0.05);
+}
+
+.hero-mobile-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hero-orbit-label {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #8c94aa;
+}
+
+/* Orbit Node Icon Tones */
+.tone-pink {
+  color: #e0105a;
+}
+
+.tone-purple {
+  color: #6d28d9;
+}
+
+.tone-green {
+  color: #15803d;
+}
+
+.tone-emerald {
+  color: #10b981;
+}
+
+.tone-blue {
+  color: #1d4ed8;
+}
+
+.tone-navy {
+  color: #070b2e;
+}
+
+.tone-rose {
+  color: #e11d48;
+}
+
+.tone-violet {
+  color: #7c3aed;
+}
+
+.tone-indigo {
+  color: #0a12a4;
+}
+
+.tone-amber {
+  color: #d97706;
+}
+
+/* Exact Node Coordinates pinned to 1920x875 5-ring SVG */
+/* 2nd Circle (r=420): CRM, DATA, AI MODELS, AUTOMATION */
+.orbit-pos-crm {
+  left: 556px;
+  top: 571px;
+}
+
+.orbit-pos-data {
+  left: 648px;
+  top: 736px;
+}
+
+.orbit-pos-ai-models {
+  left: 1364px;
+  top: 571px;
+}
+
+.orbit-pos-automation {
+  left: 1272px;
+  top: 736px;
+}
+
+/* 3rd Circle (r=560): EMAIL, LEAD GEN, MESSAGES, VOICE AGENTS */
+.orbit-pos-email {
+  left: 485px;
+  top: 158px;
+}
+
+.orbit-pos-lead-gen {
+  left: 400px;
+  top: 455px;
+}
+
+.orbit-pos-messages {
+  left: 1435px;
+  top: 158px;
+}
+
+.orbit-pos-voice-agents {
+  left: 1520px;
+  top: 455px;
+}
+
+/* 4th Circle (r=700): VERIFICATION, CALENDAR */
+.orbit-pos-verification {
+  left: 284px;
+  top: 636px;
+}
+
+.orbit-pos-calendar {
+  left: 1636px;
+  top: 636px;
+}
+
+.hero-content-wrap {
+  max-width: 820px;
+}
+
+.hero-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: #4f5872;
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+.hero-title {
+  font-size: 60px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hero-title-dark {
+  color: #070b2e;
+}
+
+.hero-title-blue {
+  color: #0a12a4;
+}
+
+.hero-subtitle {
+  max-width: 740px;
+  color: #555e78;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.hero-btn-primary,
+.hero-btn-secondary {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  font-size: 16px;
+}
+
+.hero-btn-primary {
+  background-color: #e0105a;
+  border-color: #e0105a;
+  box-shadow: 0 10px 24px rgba(224, 16, 90, 0.24);
+}
+
+.hero-btn-primary:hover,
+.hero-btn-primary:focus-visible {
+  background-color: #c70d4f;
+  border-color: #c70d4f;
+}
+
+.hero-btn-secondary {
+  border-color: #dce1ee;
+  color: #070b2e;
+  box-shadow: 0 2px 10px rgba(7, 11, 46, 0.04);
+}
+
+.hero-btn-secondary:hover,
+.hero-btn-secondary:focus-visible {
+  background-color: #f8f9fd !important;
+  border-color: #c5cde0;
+  color: #070b2e;
+}
+
+/* Cascading Activity Cards + Exact Figma Glow */
+.hero-cards-area {
+  max-width: 560px;
+}
+
+.hero-cards-glow {
+  bottom: -54px;
+  width: 560px;
+  height: 180px;
+  opacity: 1;
+  background: rgba(10, 18, 164, 0.22);
+  filter: blur(45px);
+  backdrop-filter: blur(90px);
+  -webkit-backdrop-filter: blur(90px);
+  pointer-events: none;
+}
+
+.hero-activity-card {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px rgba(7, 11, 46, 0.07);
+}
+
+.activity-card-front {
+  max-width: 500px;
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+.activity-card-mid {
+  max-width: 444px;
+  margin-top: -6px;
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+.activity-card-back {
+  max-width: 388px;
+  margin-top: -6px;
+  background-color: rgba(255, 255, 255, 0.76);
+}
+
+.hero-activity-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.activity-icon-indigo {
+  background-color: #eef2ff;
+  color: #0a12a4;
+}
+
+.activity-icon-green {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.activity-icon-pink {
+  background-color: #fff1f5;
+  color: #e0105a;
+}
+
+.hero-activity-title {
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.hero-activity-title strong {
+  color: #070b2e;
+}
+
+.hero-activity-subtitle {
+  font-size: 12px;
+  color: #7c849b;
+}
+
+@media (max-width: 1199.98px) {
+  .hero-orbit-stage {
+    transform: translateX(-50%) scale(0.76);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding-top: 108px;
+    padding-bottom: 48px;
+    min-height: auto;
+  }
+
+  .hero-orbit-stage {
+    transform: translateX(-50%) scale(0.55);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+  }
+
+  .hero-cta-group {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+  }
+
+  .activity-card-mid {
+    max-width: 92%;
+  }
+
+  .activity-card-back {
+    max-width: 84%;
+  }
+}
